@@ -1,427 +1,371 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tempus Teknoloji | Yazılım Danışmanlığı</title>
-    <meta name="description" content="Yazılım danışmanlığı ve kurumlara özel yazılım çözümleri.">
-    <link rel="icon" type="image/png" href="tempust.png">
-    <link rel="apple-touch-icon" href="tempust.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg:#ffffff;--bg2:#f7f9fc;--bg3:#0a0e27;--primary:#6366f1;--primary-dark:#4f46e5;--dark:#0f172a;--dark2:#1e293b;--text:#0f172a;--text2:#475569;--text3:#94a3b8;--border:#e2e8f0;--accent:#f59e0b;
-        }
-        *{margin:0;padding:0;box-sizing:border-box}
-        html{scroll-behavior:smooth}
-        body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
-        
-        nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,0.98);backdrop-filter:blur(12px);box-shadow:0 1px 3px rgba(0,0,0,0.05);transition:all 0.3s}
-        nav.scrolled{padding:1rem 3rem;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-        .logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:var(--text);transition:transform 0.3s}
-        .logo:hover{transform:translateY(-2px)}
-        .logo-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-        .logo-icon img{width:100%;height:100%;object-fit:contain}
-        .logo-text{font-weight:700;font-size:1.25rem;color:var(--dark)}
-        .logo-text span{font-weight:400;color:var(--text2)}
-        .nav-links{display:flex;gap:2.5rem}
-        .nav-links a{color:var(--text2);text-decoration:none;font-weight:500;transition:all 0.3s;position:relative;padding:0.5rem 0}
-        .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
-        .nav-links a:hover{color:var(--primary)}
-        .nav-links a:hover::after{width:100%}
-        .nav-right{display:flex;align-items:center;gap:1.5rem}
-        .lang-switch{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--bg2)}
-        .lang-btn{padding:0.5rem 0.875rem;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:0.8rem;font-weight:600;cursor:pointer;transition:all 0.3s}
-        .lang-btn.active{background:var(--primary);color:#fff}
-        .mobile-menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--text)}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tempus Teknoloji | Yazılım Danışmanlığı ve Uçtan Uca Çözümler</title>
+<meta name="description" content="Tempus Teknoloji: yazılım danışmanlığı, yapay zekâ destekli uçtan uca yazılım çözümleri ve SAP danışmanlığı.">
+<meta property="og:title" content="Tempus Teknoloji">
+<meta property="og:description" content="Fikirden canlıya, uçtan uca yazılım çözümleri.">
+<meta property="og:image" content="https://tempustech.co/logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16345D;      /* logodaki lacivert */
+  --ink-deep:#0E2340;
+  --text:#1B2635;
+  --muted:#5A6B80;
+  --paper:#F7F8FA;
+  --white:#FFFFFF;
+  --line:#DCE2EA;
+  --signal:#F2B233;   /* el terminali sarısı, sadece akış hattında */
+  --measure:62ch;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 
-        .hero{min-height:100vh;display:flex;align-items:center;padding:8rem 3rem 4rem;background:linear-gradient(135deg,#f7f9fc 0%,#ffffff 50%,#f0f4ff 100%);position:relative;overflow:hidden;margin-bottom:0}
-        .hero::before{content:'';position:absolute;top:-50%;right:-20%;width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,0.08),transparent 70%);border-radius:50%;z-index:0;pointer-events:none}
-        .hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(245,158,11,0.06),transparent 70%);border-radius:50%;z-index:0;pointer-events:none}
-        .hero-container{max-width:800px;margin:0 auto;width:100%;text-align:center;position:relative;z-index:2}
-        .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1.25rem;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.05));border:1px solid rgba(99,102,241,0.2);border-radius:50px;font-size:0.85rem;font-weight:600;color:var(--primary);margin-bottom:1.5rem;animation:float 3s ease-in-out infinite}
-        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-        h1{font-family:'DM Sans',sans-serif;font-size:clamp(2.5rem,4.5vw,3.75rem);font-weight:700;line-height:1.15;color:var(--dark);margin-bottom:1.5rem;letter-spacing:-0.02em}
-        h1 .gradient-text{background:linear-gradient(135deg,var(--primary),var(--primary-dark),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .hero-desc{font-size:1.125rem;color:var(--text2);margin-bottom:2.5rem;max-width:640px;line-height:1.8;margin-left:auto;margin-right:auto}
-        .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
-        .btn{padding:1rem 2rem;border-radius:12px;font-size:0.95rem;font-weight:600;text-decoration:none;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem;cursor:pointer;border:none;font-family:inherit}
-        .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 4px 16px rgba(99,102,241,0.3)}
-        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(99,102,241,0.4)}
-        .btn-secondary{background:#fff;color:var(--primary);border:2px solid var(--primary);box-shadow:0 2px 8px rgba(0,0,0,0.05)}
-        .btn-secondary:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+/* Üst çubuk */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.brand img{width:36px;height:36px}
+.brand span{font-weight:400;color:var(--muted)}
+nav.links{display:flex;gap:32px}
+nav.links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;font:500 .8rem 'IBM Plex Sans',sans-serif;color:var(--muted);padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;width:40px;height:40px;cursor:pointer;color:var(--ink);font-size:1.1rem}
 
-        section{padding:7rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:3;background:var(--bg)}
-        .section-header{text-align:center;margin-bottom:4.5rem}
-        .section-tag{display:inline-flex;align-items:center;gap:0.5rem;padding:0.5rem 1.25rem;background:linear-gradient(135deg,rgba(99,102,241,0.08),rgba(99,102,241,0.03));border:1px solid rgba(99,102,241,0.15);border-radius:50px;font-size:0.8rem;font-weight:700;color:var(--primary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1.25rem}
-        h2{font-family:'DM Sans',sans-serif;font-size:clamp(2rem,3.5vw,2.75rem);font-weight:700;color:var(--dark);margin-bottom:1rem;letter-spacing:-0.02em}
-        .section-desc{color:var(--text2);max-width:640px;margin:0 auto;font-size:1.1rem;line-height:1.8}
+/* Hero */
+.hero{padding:96px 0 80px;background:var(--paper);border-bottom:1px solid var(--line)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);line-height:1.08;font-weight:600;letter-spacing:-.025em;color:var(--ink);max-width:16ch}
+.lede{margin-top:24px;font-size:1.15rem;color:var(--muted);max-width:var(--measure)}
+.actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem 'IBM Plex Sans',sans-serif;text-decoration:none;padding:14px 22px;border-radius:6px;border:1px solid var(--ink);cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--ink-deep)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:#fff}
 
-        .services-grid{display:grid;grid-template-columns:1fr;gap:2rem;max-width:700px;margin:0 auto}
-        .service-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:3rem;transition:all 0.4s;position:relative;overflow:hidden}
-        .service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
-        .service-card:hover::before{transform:scaleX(1)}
-        .service-card:hover{box-shadow:0 20px 60px rgba(99,102,241,0.15);transform:translateY(-8px);border-color:rgba(99,102,241,0.2)}
-        .service-icon{width:64px;height:64px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.05));border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:1.75rem;transition:all 0.3s}
-        .service-card:hover .service-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark));transform:scale(1.05)}
-        .service-icon svg{width:32px;height:32px;stroke:var(--primary);fill:none;stroke-width:1.5;transition:stroke 0.3s}
-        .service-card:hover .service-icon svg{stroke:#fff}
-        .service-card h3{font-family:'DM Sans',sans-serif;font-size:1.5rem;font-weight:700;color:var(--dark);margin-bottom:1rem;letter-spacing:-0.01em}
-        .service-card p{color:var(--text2);margin-bottom:1.75rem;line-height:1.7}
-        .service-features{list-style:none}
-        .service-features li{display:flex;align-items:center;gap:0.75rem;color:var(--text2);font-size:0.95rem;margin-bottom:0.875rem;transition:color 0.3s}
-        .service-features li:hover{color:var(--primary)}
-        .service-features li::before{content:'✓';display:flex;align-items:center;justify-content:center;width:20px;height:20px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.05));color:var(--primary);border-radius:50%;font-size:0.75rem;font-weight:700;flex-shrink:0}
+/* Süreç hattı */
+.flow{margin-top:80px;position:relative}
+.flow::before{content:'';position:absolute;left:0;right:calc(20% - 10px);top:9px;height:2px;background:var(--line)}
+.flow ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.flow .track{position:absolute;left:0;top:9px;height:2px;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(1)}
+.flow li{position:relative;padding-top:36px;padding-right:12px}
+.flow li::before{content:'';position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box}
+.flow .step{display:block;font-weight:600;color:var(--text)}
+.flow .what{display:block;font-size:.9rem;color:var(--muted);margin-top:4px;max-width:20ch}
+.pulse{position:absolute;z-index:2;top:3px;left:0;width:14px;height:14px;margin-left:3px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 6px rgba(242,178,51,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .flow .track{animation:draw 2.4s cubic-bezier(.6,0,.2,1) .3s both}
+  .pulse{animation:travel 2.4s cubic-bezier(.6,0,.2,1) .3s both}
+  .flow li::before{animation:stop .3s ease both}
+  .flow li:nth-child(1)::before{animation-delay:.3s}
+  .flow li:nth-child(2)::before{animation-delay:.85s}
+  .flow li:nth-child(3)::before{animation-delay:1.4s}
+  .flow li:nth-child(4)::before{animation-delay:1.95s}
+  .flow li:nth-child(5)::before{animation-delay:2.5s}
+}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(.8)}}
+@keyframes travel{from{left:0}to{left:80%}}
+@keyframes stop{from{background:#fff}to{background:var(--ink)}}
+.flow li::before{background:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.flow li::before{background:#fff;animation-fill-mode:forwards}}
+.flow .track{transform:scaleX(.8)}
+.pulse{left:80%}
 
-        #apps{background:var(--bg2);max-width:100%}
-        .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
-        .app-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:2.25rem;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:all 0.4s;position:relative;overflow:hidden}
-        .app-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
-        .app-card:hover::before{transform:scaleX(1)}
-        .app-card:hover{box-shadow:0 20px 60px rgba(99,102,241,0.15);transform:translateY(-8px);border-color:rgba(99,102,241,0.2)}
-        .app-card:hover .service-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
-        .app-card:hover .service-icon svg{stroke:#fff}
-        .app-platform{display:inline-block;align-self:flex-start;font-size:0.78rem;font-weight:600;color:var(--primary);background:rgba(99,102,241,0.08);border-radius:999px;padding:0.25rem 0.75rem;margin-bottom:0.75rem}
-        .app-card h3{font-size:1.35rem;font-weight:700;color:var(--dark);margin-bottom:0.75rem;letter-spacing:-0.01em}
-        .app-card p{color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
-        .app-link{margin-top:auto;font-weight:600;color:var(--primary)}
-        @media(max-width:1024px){.apps-grid{grid-template-columns:1fr;max-width:600px}}
+/* Bölümler */
+section.block{padding:104px 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:280px 1fr;gap:64px}
+h2{font-size:clamp(1.7rem,2.6vw,2.2rem);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.intro{margin-top:14px;color:var(--muted);max-width:32ch}
 
-        #about{background:linear-gradient(135deg,var(--bg3),#0f1629);max-width:100%;color:#fff;position:relative;overflow:hidden}
-        #about::before{content:'';position:absolute;top:-30%;right:-20%;width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,0.15),transparent 70%);border-radius:50%}
-        #about::after{content:'';position:absolute;bottom:-40%;left:-20%;width:700px;height:700px;background:radial-gradient(circle,rgba(245,158,11,0.1),transparent 70%);border-radius:50%}
-        #about .section-tag{background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(99,102,241,0.1));border-color:rgba(99,102,241,0.3);color:rgba(99,102,241,1)}
-        #about h2{color:#fff}
-        .about-container{max-width:1200px;margin:0 auto;position:relative;z-index:1}
-        .about-content{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:center}
-        .about-text p{color:rgba(255,255,255,0.85);margin-bottom:1.5rem;font-size:1.05rem;line-height:1.8}
-        .about-values{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
-        .value-item{display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.95);font-weight:500;padding:0.75rem;background:rgba(255,255,255,0.05);border-radius:12px;transition:all 0.3s}
-        .value-item:hover{background:rgba(99,102,241,0.2);transform:translateX(5px)}
-        .value-item svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2}
-        .about-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem}
-        .about-stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:2.25rem;text-align:center;transition:all 0.3s;backdrop-filter:blur(10px)}
-        .about-stat:hover{background:rgba(99,102,241,0.15);border-color:rgba(99,102,241,0.3);transform:translateY(-5px)}
-        .about-stat-number{font-family:'DM Sans',sans-serif;font-size:3rem;font-weight:700;background:linear-gradient(135deg,#fff,rgba(99,102,241,1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-        .about-stat-label{color:rgba(255,255,255,0.7);font-size:0.9rem;margin-top:0.5rem}
+/* Hizmetler */
+.services{display:grid;gap:56px}
+.service h3{font-size:1.3rem;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.service p{margin-top:10px;color:var(--muted);max-width:var(--measure)}
+.service ul{margin-top:18px;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;max-width:640px}
+.service li{padding-left:18px;position:relative}
+.service li::before{content:'';position:absolute;left:0;top:.65em;width:8px;height:2px;background:var(--ink)}
 
-        .contact-container{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem}
-        .contact-info h3{font-family:'DM Sans',sans-serif;font-size:1.75rem;font-weight:700;color:var(--dark);margin-bottom:1rem;letter-spacing:-0.01em}
-        .contact-info>p{color:var(--text2);margin-bottom:2rem;line-height:1.7}
-        .contact-item{display:flex;align-items:flex-start;gap:1.25rem;padding:1.5rem;background:var(--bg2);border:1px solid var(--border);border-radius:16px;margin-bottom:1rem;text-decoration:none;color:inherit;transition:all 0.3s}
-        .contact-item:hover{background:#fff;box-shadow:0 8px 24px rgba(99,102,241,0.1);border-color:rgba(99,102,241,0.2);transform:translateX(5px)}
-        .contact-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.05));display:flex;align-items:center;justify-content:center;transition:all 0.3s}
-        .contact-item:hover .contact-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark));transform:scale(1.05)}
-        .contact-icon svg{width:24px;height:24px;stroke:var(--primary);fill:none;stroke-width:1.5;transition:stroke 0.3s}
-        .contact-item:hover .contact-icon svg{stroke:#fff}
-        .contact-label{font-size:0.85rem;color:var(--text3);margin-bottom:0.25rem}
-        .contact-value{font-weight:600;color:var(--text)}
-        .contact-form{background:#fff;border:1px solid var(--border);border-radius:24px;padding:3rem;box-shadow:0 8px 24px rgba(0,0,0,0.05)}
-        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-        .form-group{margin-bottom:1.25rem}
-        .form-group label{display:block;font-size:0.9rem;font-weight:600;margin-bottom:0.5rem;color:var(--dark)}
-        .form-group input,.form-group textarea,.form-group select{width:100%;padding:0.875rem 1rem;background:var(--bg2);border:1px solid var(--border);border-radius:12px;font-family:inherit;font-size:0.95rem;transition:all 0.3s}
-        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(99,102,241,0.1)}
-        .form-group textarea{min-height:140px;resize:vertical}
+.service.sap{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:6px;padding:32px 32px 28px}
+.modules{margin-top:22px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;max-width:640px}
+.modules div{background:#fff;padding:12px 12px 10px}
+.modules dt{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:.95rem;color:var(--ink)}
+.modules dd{font-size:.85rem;color:var(--muted)}
 
-        footer{background:linear-gradient(180deg,var(--bg),var(--bg2));border-top:1px solid var(--border)}
-        .footer-main{max-width:1200px;margin:0 auto;padding:5rem 3rem 3rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem}
-        .footer-brand p{color:var(--text2);font-size:0.95rem;margin-top:1.25rem;max-width:300px;line-height:1.7}
-        .footer-column h4{font-weight:700;margin-bottom:1.5rem;font-size:0.95rem;color:var(--dark)}
-        .footer-column ul{list-style:none}
-        .footer-column li{margin-bottom:0.875rem}
-        .footer-column a{color:var(--text2);text-decoration:none;font-size:0.9rem;transition:all 0.3s;position:relative;display:inline-block}
-        .footer-column a:hover{color:var(--primary);transform:translateX(3px)}
-        .footer-bottom{max-width:1200px;margin:0 auto;padding:2rem 3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
-        .footer-copyright{color:var(--text3);font-size:0.875rem}
+/* Uygulamalar */
+.apps{list-style:none;border-top:1px solid var(--line)}
+.apps li{border-bottom:1px solid var(--line)}
+.apps a{display:grid;grid-template-columns:200px 1fr auto;gap:32px;align-items:baseline;padding:28px 0;text-decoration:none}
+.apps a:hover .name,.apps a:focus-visible .name{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.apps .name{font-size:1.2rem;font-weight:600;color:var(--text);display:block}
+.apps .plat{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+.apps .desc{color:var(--muted);max-width:56ch}
+.apps .go{font-weight:500;color:var(--ink);white-space:nowrap}
 
-        @media(max-width:1024px){
-            nav{padding:1rem 1.5rem}
-            .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--border);flex-direction:column;padding:1.5rem;gap:1rem;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-            .nav-links.active{display:flex}
-            .mobile-menu-btn{display:block}
-            .hero{padding:7rem 1.5rem 4rem;transform:none!important}
-            .about-content,.contact-container{grid-template-columns:1fr;gap:3rem}
-            section{padding:4rem 1.5rem}
-            .footer-main{grid-template-columns:1fr 1fr;padding:3rem 1.5rem}
-            .footer-bottom{flex-direction:column;gap:1rem;text-align:center;padding:1.5rem}
-        }
-        @media(max-width:640px){
-            .hero{padding:6rem 1rem 3rem}
-            .hero-buttons{flex-direction:column;width:100%}
-            .btn{width:100%;justify-content:center}
-            .form-row,.about-stats,.about-values{grid-template-columns:1fr}
-            .footer-main{grid-template-columns:1fr;gap:2rem}
-            section{padding:3rem 1rem}
-            h1{font-size:2rem}
-            h2{font-size:1.75rem}
-            .service-card,.contact-form{padding:2rem}
-        }
-        .fade-in{opacity:0;transform:translateY(30px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
-        .fade-in.visible{opacity:1;transform:translateY(0)}
-        .fade-in-up{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
-        .fade-in-up.visible{opacity:1;transform:translateY(0)}
-        .scale-in{opacity:0;transform:scale(0.9);transition:all 0.8s cubic-bezier(0.16,1,0.3,1)}
-        .scale-in.visible{opacity:1;transform:scale(1)}
-    </style>
+/* Hakkımızda */
+.about{background:var(--ink);color:#fff;border-bottom:0}
+.about h2{color:#fff}
+.about .intro{color:rgba(255,255,255,.72)}
+.about p.body{color:rgba(255,255,255,.88);max-width:var(--measure);font-size:1.08rem}
+.about p.body+p.body{margin-top:16px}
+.facts{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.facts div{padding:20px 20px 0 0}
+.facts b{display:block;font-size:1.6rem;font-weight:600;letter-spacing:-.01em}
+.facts span{font-size:.9rem;color:rgba(255,255,255,.72)}
+
+/* İletişim */
+.contact .split{align-items:start}
+.reach{margin-top:28px;display:grid;gap:18px}
+.reach dt{font-size:.85rem;color:var(--muted)}
+.reach dd{font-weight:500}
+.reach a{text-decoration:none;color:var(--ink)}
+.reach a:hover{text-decoration:underline}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:.9rem;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(22,52,93,.15)}
+textarea{min-height:150px;resize:vertical}
+.form-note{font-size:.85rem;color:var(--muted)}
+
+footer{padding:40px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  nav.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 20px}
+  nav.links.open{display:flex}
+  nav.links a{padding:14px 0;border-bottom:1px solid var(--line)}
+  nav.links a:last-child{border-bottom:0}
+  .menu{display:block}
+  .hero{padding:64px 0 56px}
+  .flow{margin-top:56px}
+  .flow ol{grid-template-columns:1fr;gap:22px}
+  .flow::before{left:9px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .flow .track,.pulse{display:none}
+  .flow li{padding:0 0 0 40px}
+  .flow li::before{background:var(--ink)!important;animation:none!important}
+  .flow .what{max-width:none}
+  section.block{padding:72px 0}
+  .split{grid-template-columns:1fr;gap:32px}
+  .intro{max-width:none}
+  .service ul{grid-template-columns:1fr}
+  .service.sap{padding:24px 20px}
+  .modules{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .apps a{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  form{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-    <nav id="navbar">
-        <a href="#" class="logo">
-            <div class="logo-icon">
-                <img src="tempust.png" alt="Tempus Teknoloji Logo">
-            </div>
-            <div class="logo-text">Tempus <span>Technology</span></div>
-        </a>
-        <div class="nav-links" id="navLinks">
-            <a href="#services" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
-            <a href="#apps" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</a>
-            <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
-            <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
-        </div>
-        <div class="nav-right">
-            <div class="lang-switch">
-                <button class="lang-btn active" onclick="setLanguage('tr')">TR</button>
-                <button class="lang-btn" onclick="setLanguage('en')">EN</button>
-            </div>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
-        </div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Tempus Teknoloji">
+      <img src="logo.png" alt="">
+      <div>Tempus <span data-tr="Teknoloji" data-en="Technology">Teknoloji</span></div>
+    </a>
+    <nav class="links" id="links">
+      <a href="#hizmetler" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+      <a href="#apps" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</a>
+      <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
+      <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
     </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menü">☰</button>
+    </div>
+  </div>
+</header>
 
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-badge" data-tr="Kurumsal Teknoloji Partneri" data-en="Enterprise Technology Partner">Kurumsal Teknoloji Partneri</div>
-            <h1 data-tr="Yazılım Danışmanlığı ve Kurumsal Çözümler" data-en="Software Consulting and Enterprise Solutions">Yazılım Danışmanlığı ve <span class="gradient-text">Kurumsal Çözümler</span></h1>
-            <p class="hero-desc" data-tr="İş süreçlerinizi analiz ediyor, ihtiyaçlarınıza özel yazılım çözümleri geliştiriyoruz. Dijital dönüşüm yolculuğunuzda güvenilir teknoloji partneriniz." data-en="We analyze your business processes and develop custom software solutions. Your trusted technology partner in digital transformation.">İş süreçlerinizi analiz ediyor, ihtiyaçlarınıza özel yazılım çözümleri geliştiriyoruz. Dijital dönüşüm yolculuğunuzda güvenilir teknoloji partneriniz.</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary" data-tr="Bizimle İletişime Geçin" data-en="Contact Us">Bizimle İletişime Geçin →</a>
-                <a href="#services" class="btn btn-secondary" data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</a>
-            </div>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-tr="Fikirden canlıya, uçtan uca yazılım çözümleri." data-en="From idea to production, end-to-end software solutions.">Fikirden canlıya, uçtan uca yazılım çözümleri.</h1>
+      <p class="lede" data-tr="Tempus Teknoloji kurumlara yazılım danışmanlığı veriyor ve yapay zekâ destekli, uçtan uca çözümler geliştiriyor. İhtiyacı birlikte netleştiriyor, yazılımı geliştiriyor, SAP dahil mevcut sistemlerinize bağlıyor ve canlıda destekliyoruz." data-en="Tempus Teknoloji provides software consulting to enterprises and builds AI-assisted, end-to-end solutions. We clarify the need with you, build the software, connect it to your existing systems including SAP, and support it in production.">Tempus Teknoloji kurumlara yazılım danışmanlığı veriyor ve yapay zekâ destekli, uçtan uca çözümler geliştiriyor. İhtiyacı birlikte netleştiriyor, yazılımı geliştiriyor, SAP dahil mevcut sistemlerinize bağlıyor ve canlıda destekliyoruz.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact" data-tr="Projenizi anlatın" data-en="Tell us about your project">Projenizi anlatın</a>
+        <a class="btn ghost" href="#hizmetler" data-tr="Hizmetlere bakın" data-en="See our services">Hizmetlere bakın</a>
+      </div>
+
+      <div class="flow" aria-label="Uçtan uca çalışma süreci">
+        <span class="track" aria-hidden="true"></span>
+        <span class="pulse" aria-hidden="true"></span>
+        <ol>
+          <li><span class="step" data-tr="Analiz" data-en="Analysis">Analiz</span><span class="what" data-tr="İhtiyacı ve süreci birlikte netleştiririz" data-en="We clarify the need and the process with you">İhtiyacı ve süreci birlikte netleştiririz</span></li>
+          <li><span class="step" data-tr="Tasarım" data-en="Design">Tasarım</span><span class="what" data-tr="Çözümü ve mimariyi kurgularız" data-en="We design the solution and its architecture">Çözümü ve mimariyi kurgularız</span></li>
+          <li><span class="step" data-tr="Geliştirme" data-en="Build">Geliştirme</span><span class="what" data-tr="Yapay zekâyla hızlanan geliştirme" data-en="Development sped up with AI">Yapay zekâyla hızlanan geliştirme</span></li>
+          <li><span class="step" data-tr="Entegrasyon" data-en="Integration">Entegrasyon</span><span class="what" data-tr="SAP ve mevcut sistemlerinize bağlarız" data-en="Connected to SAP and your existing systems">SAP ve mevcut sistemlerinize bağlarız</span></li>
+          <li><span class="step" data-tr="Destek" data-en="Support">Destek</span><span class="what" data-tr="Canlıda da yanınızdayız" data-en="We stay with you in production">Canlıda da yanınızdayız</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="hizmetler">
+    <div class="wrap split">
+      <div>
+        <h2 data-tr="Hizmetler" data-en="Services">Hizmetler</h2>
+        <p class="intro" data-tr="Danışmanlıkla başlar, yazılımı da biz geliştiririz." data-en="We start with consulting, and we build the software too.">Danışmanlıkla başlar, yazılımı da biz geliştiririz.</p>
+      </div>
+      <div class="services">
+        <div class="service">
+          <h3 data-tr="Yazılım danışmanlığı" data-en="Software consulting">Yazılım danışmanlığı</h3>
+          <p data-tr="İş süreçlerinizi analiz ediyor, teknoloji stratejinizi belirlemenize yardımcı oluyoruz. Mevcut sistemlerinizi değerlendirip neyin nasıl iyileşeceğini somut bir yol haritasıyla ortaya koyuyoruz." data-en="We analyze your business processes and help you set your technology strategy. We review your existing systems and lay out what to improve, and how, in a concrete roadmap.">İş süreçlerinizi analiz ediyor, teknoloji stratejinizi belirlemenize yardımcı oluyoruz. Mevcut sistemlerinizi değerlendirip neyin nasıl iyileşeceğini somut bir yol haritasıyla ortaya koyuyoruz.</p>
+          <ul>
+            <li data-tr="İş süreci analizi" data-en="Business process analysis">İş süreci analizi</li>
+            <li data-tr="Teknoloji ve mimari danışmanlığı" data-en="Technology and architecture consulting">Teknoloji ve mimari danışmanlığı</li>
+            <li data-tr="Dijital dönüşüm stratejisi" data-en="Digital transformation strategy">Dijital dönüşüm stratejisi</li>
+            <li data-tr="Yapay zekâ kullanım alanlarının belirlenmesi" data-en="Finding where AI fits">Yapay zekâ kullanım alanlarının belirlenmesi</li>
+          </ul>
         </div>
-    </section>
-
-    <section id="services">
-        <div class="section-header fade-in">
-            <span class="section-tag" data-tr="Hizmetlerimiz" data-en="Our Services">Hizmetlerimiz</span>
-            <h2 data-tr="Kapsamlı Teknoloji Hizmetleri" data-en="Comprehensive Technology Services">Kapsamlı Teknoloji Hizmetleri</h2>
-            <p class="section-desc" data-tr="İşletmenizin ihtiyaçlarına özel, ölçeklenebilir ve sürdürülebilir çözümler sunuyoruz." data-en="We provide scalable and sustainable solutions tailored to your business needs.">İşletmenizin ihtiyaçlarına özel, ölçeklenebilir ve sürdürülebilir çözümler sunuyoruz.</p>
+        <div class="service">
+          <h3 data-tr="Yapay zekâ destekli uçtan uca çözümler" data-en="AI-assisted end-to-end solutions">Yapay zekâ destekli uçtan uca çözümler</h3>
+          <p data-tr="Analizden canlıya kadar tek ekip olarak çalışıyoruz. Yapay zekâyı hem geliştirmeyi hızlandırmak hem de ürünün içinde iş yükünü azaltmak için kullanıyoruz." data-en="We work as one team from analysis to production. We use AI both to speed up development and inside the product to take work off your people.">Analizden canlıya kadar tek ekip olarak çalışıyoruz. Yapay zekâyı hem geliştirmeyi hızlandırmak hem de ürünün içinde iş yükünü azaltmak için kullanıyoruz.</p>
+          <ul>
+            <li data-tr="Web ve mobil uygulamalar" data-en="Web and mobile apps">Web ve mobil uygulamalar</li>
+            <li data-tr="Yapay zekâ entegrasyonları" data-en="AI integrations">Yapay zekâ entegrasyonları</li>
+            <li data-tr="İş akışı otomasyonu" data-en="Workflow automation">İş akışı otomasyonu</li>
+            <li data-tr="API ve sistem entegrasyonu" data-en="APIs and system integration">API ve sistem entegrasyonu</li>
+          </ul>
         </div>
-        <div class="services-grid">
-            <div class="service-card fade-in">
-                <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-                <h3 data-tr="Yazılım Danışmanlığı" data-en="Software Consulting">Yazılım Danışmanlığı</h3>
-                <p data-tr="İş süreçlerinizi analiz ediyor, teknoloji stratejinizi belirlemenize yardımcı oluyoruz. Mevcut sistemlerinizin değerlendirilmesi ve iyileştirme önerileri sunuyoruz." data-en="We analyze your business processes and help you determine your technology strategy. We provide evaluation of your existing systems and improvement recommendations.">İş süreçlerinizi analiz ediyor, teknoloji stratejinizi belirlemenize yardımcı oluyoruz. Mevcut sistemlerinizin değerlendirilmesi ve iyileştirme önerileri sunuyoruz.</p>
-                <ul class="service-features">
-                    <li data-tr="İş Süreç Analizi" data-en="Business Process Analysis">İş Süreç Analizi</li>
-                    <li data-tr="Teknoloji Danışmanlığı" data-en="Technology Consulting">Teknoloji Danışmanlığı</li>
-                    <li data-tr="Sistem Entegrasyonu" data-en="System Integration">Sistem Entegrasyonu</li>
-                    <li data-tr="Dijital Dönüşüm Stratejisi" data-en="Digital Transformation Strategy">Dijital Dönüşüm Stratejisi</li>
-                </ul>
-            </div>
-            <div class="service-card fade-in">
-                <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-                <h3 data-tr="Kurumlara Özel Yazılım Çözümleri" data-en="Enterprise Software Solutions">Kurumlara Özel Yazılım Çözümleri</h3>
-                <p data-tr="İşletmenizin özel ihtiyaçlarına yönelik web uygulamaları, kurumsal yazılımlar ve entegrasyon çözümleri geliştiriyoruz." data-en="We develop web applications, enterprise software and integration solutions for your business's specific needs.">İşletmenizin özel ihtiyaçlarına yönelik web uygulamaları, kurumsal yazılımlar ve entegrasyon çözümleri geliştiriyoruz.</p>
-                <ul class="service-features">
-                    <li data-tr="Web Uygulamaları" data-en="Web Applications">Web Uygulamaları</li>
-                    <li data-tr="Kurumsal Yazılımlar" data-en="Enterprise Software">Kurumsal Yazılımlar</li>
-                    <li data-tr="API Geliştirme" data-en="API Development">API Geliştirme</li>
-                    <li data-tr="Veri Tabanı Çözümleri" data-en="Database Solutions">Veri Tabanı Çözümleri</li>
-                </ul>
-            </div>
+        <div class="service sap">
+          <h3 data-tr="SAP danışmanlığı" data-en="SAP consulting">SAP danışmanlığı</h3>
+          <p data-tr="On yılı aşkın SAP deneyimimizle süreçlerinizi kuruyor, iyileştiriyor ve canlıda destekliyoruz. Standardın yetmediği yerde ABAP geliştirmeleri ve depo ile saha için el terminali uygulamaları yazıyoruz." data-en="With more than ten years of SAP experience, we set up, improve and support your processes in production. Where the standard falls short, we write ABAP developments and handheld terminal apps for warehouse and field teams.">On yılı aşkın SAP deneyimimizle süreçlerinizi kuruyor, iyileştiriyor ve canlıda destekliyoruz. Standardın yetmediği yerde ABAP geliştirmeleri ve depo ile saha için el terminali uygulamaları yazıyoruz.</p>
+          <dl class="modules">
+            <div><dt>MM</dt><dd data-tr="Satınalma" data-en="Procurement">Satınalma</dd></div>
+            <div><dt>WM</dt><dd data-tr="Depo" data-en="Warehouse">Depo</dd></div>
+            <div><dt>SD</dt><dd data-tr="Satış" data-en="Sales">Satış</dd></div>
+            <div><dt>FI</dt><dd data-tr="Finans" data-en="Finance">Finans</dd></div>
+            <div><dt>PM</dt><dd data-tr="Bakım" data-en="Maintenance">Bakım</dd></div>
+            <div><dt>ABAP</dt><dd data-tr="Geliştirme" data-en="Development">Geliştirme</dd></div>
+          </dl>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <section id="apps">
-        <div class="section-header fade-in">
-            <span class="section-tag" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</span>
-            <h2 data-tr="Geliştirdiğimiz Uygulamalar" data-en="Apps We Build">Geliştirdiğimiz Uygulamalar</h2>
-            <p class="section-desc" data-tr="Kurumsal projelerimizin yanında kendi ürünlerimizi de geliştiriyoruz." data-en="Alongside our enterprise projects, we build our own products.">Kurumsal projelerimizin yanında kendi ürünlerimizi de geliştiriyoruz.</p>
+  <section class="block" id="apps">
+    <div class="wrap split">
+      <div>
+        <h2 data-tr="Uygulamalar" data-en="Apps">Uygulamalar</h2>
+        <p class="intro" data-tr="Kurumsal projelerin yanında kendi ürünlerimizi de geliştiriyoruz." data-en="Alongside enterprise projects, we build our own products.">Kurumsal projelerin yanında kendi ürünlerimizi de geliştiriyoruz.</p>
+      </div>
+      <ul class="apps">
+        <li><a href="https://librafy.co/" target="_blank" rel="noopener">
+          <div><span class="name">Librafy</span><span class="plat" data-tr="iOS, Android ve web" data-en="iOS, Android and web">iOS, Android ve web</span></div>
+          <span class="desc" data-tr="Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al." data-en="Your personal library, in your pocket. Organize your books, join reading clubs and get AI-powered book recommendations.">Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al.</span>
+          <span class="go">librafy.co</span>
+        </a></li>
+        <li><a href="https://games.librafy.co/" target="_blank" rel="noopener">
+          <div><span class="name" data-tr="Librafy Oyunlar" data-en="Librafy Games">Librafy Oyunlar</span><span class="plat" data-tr="Web" data-en="Web">Web</span></div>
+          <span class="desc" data-tr="Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per." data-en="Quick browser games: the water-pouring puzzle Kova, Altı Karar where you rewrite famous lives in six choices, and Per, a daily tile puzzle based on Okey.">Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per.</span>
+          <span class="go">games.librafy.co</span>
+        </a></li>
+        <li><a href="/halisaha/">
+          <div><span class="name">Halısaha Skor</span><span class="plat">Apple Watch</span></div>
+          <span class="desc" data-tr="Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da." data-en="Keep score of your five-a-side match from your wrist: one-tap goals, a match timer and a goal list with minutes. Coming soon to the App Store.">Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da.</span>
+          <span class="go" data-tr="Ayrıntılar" data-en="Details">Ayrıntılar</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap split">
+      <div>
+        <h2 data-tr="Hakkımızda" data-en="About us">Hakkımızda</h2>
+        <p class="intro" data-tr="2021'den beri İstanbul'da." data-en="Based in Istanbul since 2021.">2021'den beri İstanbul'da.</p>
+      </div>
+      <div>
+        <p class="body" data-tr="Tempus Teknoloji, Türkiye'nin önde gelen kurumlarına yazılım danışmanlığı veriyor ve yapay zekâyı da kullanarak ihtiyaçtan canlı sisteme uçtan uca çözümler geliştiriyor. SAP tarafındaki derin deneyimimiz, çözümlerin kurumun ana sistemiyle sorunsuz çalışmasını sağlıyor." data-en="Tempus Teknoloji provides software consulting to leading enterprises in Turkey and, using AI along the way, builds end-to-end solutions from the first need to a running system. Our deep SAP experience means those solutions work smoothly with the company's core system.">Tempus Teknoloji, Türkiye'nin önde gelen kurumlarına yazılım danışmanlığı veriyor ve yapay zekâyı da kullanarak ihtiyaçtan canlı sisteme uçtan uca çözümler geliştiriyor. SAP tarafındaki derin deneyimimiz, çözümlerin kurumun ana sistemiyle sorunsuz çalışmasını sağlıyor.</p>
+        <p class="body" data-tr="On yılı aşkın sektör deneyimimizle süreç analizinden canlı desteğe kadar işin her aşamasında yanınızdayız. Söz verdiğimiz tarihte teslim eder, ilerlemeyi açıkça paylaşırız." data-en="With more than ten years of industry experience, we work alongside you at every stage, from process analysis to live support. We deliver on the dates we commit to and share progress openly.">On yılı aşkın sektör deneyimimizle süreç analizinden canlı desteğe kadar işin her aşamasında yanınızdayız. Söz verdiğimiz tarihte teslim eder, ilerlemeyi açıkça paylaşırız.</p>
+        <div class="facts">
+          <div><b>10+</b><span data-tr="yıl deneyim" data-en="years of experience">yıl deneyim</span></div>
+          <div><b>20+</b><span data-tr="tamamlanan proje" data-en="projects delivered">tamamlanan proje</span></div>
+          <div><b>10+</b><span data-tr="kurumsal referans" data-en="enterprise references">kurumsal referans</span></div>
+          <div><b>%96</b><span data-tr="müşteri memnuniyeti" data-en="client satisfaction">müşteri memnuniyeti</span></div>
         </div>
-        <div class="apps-grid">
-            <a class="app-card fade-in" href="https://librafy.co/" target="_blank" rel="noopener">
-                <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-                <span class="app-platform">iOS · Android · Web</span>
-                <h3>Librafy</h3>
-                <p data-tr="Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al." data-en="Your personal library, in your pocket. Organize your books, join reading clubs and get AI-powered book recommendations.">Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al.</p>
-                <span class="app-link" data-tr="librafy.co →" data-en="librafy.co →">librafy.co →</span>
-            </a>
-            <a class="app-card fade-in" href="https://games.librafy.co/" target="_blank" rel="noopener">
-                <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-                <span class="app-platform">Web</span>
-                <h3 data-tr="Librafy Oyunlar" data-en="Librafy Games">Librafy Oyunlar</h3>
-                <p data-tr="Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per." data-en="Quick browser games: the water-pouring puzzle Kova, Altı Karar where you rewrite famous lives in six choices, and Per, a daily tile puzzle based on Okey.">Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per.</p>
-                <span class="app-link" data-tr="games.librafy.co →" data-en="games.librafy.co →">games.librafy.co →</span>
-            </a>
-            <a class="app-card fade-in" href="/halisaha/">
-                <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg></div>
-                <span class="app-platform">Apple Watch</span>
-                <h3 data-tr="Halısaha Skor" data-en="Halısaha Skor">Halısaha Skor</h3>
-                <p data-tr="Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da." data-en="Keep score of your five-a-side match from your wrist: one-tap goals, a match timer and a goal list with minutes. Coming soon to the App Store.">Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da.</p>
-                <span class="app-link" data-tr="Detaylar →" data-en="Details →">Detaylar →</span>
-            </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap split">
+      <div>
+        <h2 data-tr="İletişim" data-en="Contact">İletişim</h2>
+        <p class="intro" data-tr="Projenizi kısaca anlatın, size dönelim." data-en="Tell us briefly about your project and we'll get back to you.">Projenizi kısaca anlatın, size dönelim.</p>
+        <dl class="reach">
+          <div><dt data-tr="E-posta" data-en="Email">E-posta</dt><dd><a href="mailto:info@tempustech.co">info@tempustech.co</a></dd></div>
+          <div><dt data-tr="Adres" data-en="Address">Adres</dt><dd>Merkez Mah. Hasat Sk. Kamara No:52/1, Şişli, İstanbul</dd></div>
+          <div><dt data-tr="Şirket" data-en="Company">Şirket</dt><dd>Tempus Teknoloji Ticaret Ltd. Şti.</dd></div>
+        </dl>
+      </div>
+      <form action="https://formspree.io/f/xvzbedob" method="POST">
+        <div><label for="f-name" data-tr="Ad soyad" data-en="Full name">Ad soyad</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+        <div><label for="f-company" data-tr="Şirket" data-en="Company">Şirket</label><input id="f-company" type="text" name="company" autocomplete="organization"></div>
+        <div><label for="f-email" data-tr="E-posta" data-en="Email">E-posta</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+        <div><label for="f-phone" data-tr="Telefon" data-en="Phone">Telefon</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
+        <div class="full"><label for="f-subject" data-tr="Konu" data-en="Subject">Konu</label>
+          <select id="f-subject" name="subject">
+            <option value="consulting" data-tr="Yazılım danışmanlığı" data-en="Software consulting">Yazılım danışmanlığı</option>
+            <option value="development" data-tr="Uçtan uca yazılım çözümü" data-en="End-to-end software solution">Uçtan uca yazılım çözümü</option>
+            <option value="sap" data-tr="SAP danışmanlığı" data-en="SAP consulting">SAP danışmanlığı</option>
+            <option value="other" data-tr="Diğer" data-en="Other">Diğer</option>
+          </select>
         </div>
-    </section>
+        <div class="full"><label for="f-message" data-tr="Mesajınız" data-en="Your message">Mesajınız</label><textarea id="f-message" name="message" required data-tr="Hangi ihtiyaç, hangi süreç, ne zamana?" data-en="What do you need, for which process, by when?" placeholder="Hangi ihtiyaç, hangi süreç, ne zamana?"></textarea></div>
+        <div class="full"><button class="btn primary" type="submit" data-tr="Mesajı gönder" data-en="Send message">Mesajı gönder</button></div>
+      </form>
+    </div>
+  </section>
+</main>
 
-    <section id="about">
-        <div class="about-container">
-            <div class="section-header fade-in">
-                <span class="section-tag" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</span>
-                <h2 data-tr="Güvenilir Teknoloji Partneri" data-en="Trusted Technology Partner">Güvenilir Teknoloji Partneri</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text fade-in">
-                    <p data-tr="Tempus Teknoloji olarak, Türkiye'nin önde gelen kurumlarına yazılım danışmanlığı ve özel yazılım geliştirme hizmetleri sunuyoruz." data-en="As Tempus Teknoloji, we provide software consulting and custom software development services to Turkey's leading enterprises.">Tempus Teknoloji olarak, Türkiye'nin önde gelen kurumlarına yazılım danışmanlığı ve özel yazılım geliştirme hizmetleri sunuyoruz.</p>
-                    <p data-tr="On yılı aşkın sektör deneyimimizle, işletmelerin dijital dönüşüm süreçlerinde stratejik çözüm ortağı olarak yer alıyoruz." data-en="With over ten years of industry experience, we serve as a strategic solution partner in the digital transformation processes of businesses.">On yılı aşkın sektör deneyimimizle, işletmelerin dijital dönüşüm süreçlerinde stratejik çözüm ortağı olarak yer alıyoruz.</p>
-                    <div class="about-values">
-                        <div class="value-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Profesyonel Yaklaşım" data-en="Professional Approach">Profesyonel Yaklaşım</span></div>
-                        <div class="value-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Zamanında Teslimat" data-en="On-Time Delivery">Zamanında Teslimat</span></div>
-                        <div class="value-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Şeffaf İletişim" data-en="Transparent Communication">Şeffaf İletişim</span></div>
-                        <div class="value-item"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span data-tr="Sürekli Destek" data-en="Continuous Support">Sürekli Destek</span></div>
-                    </div>
-                </div>
-                <div class="about-stats fade-in">
-                    <div class="about-stat"><div class="about-stat-number">10+</div><div class="about-stat-label" data-tr="Yıl Deneyim" data-en="Years Experience">Yıl Deneyim</div></div>
-                    <div class="about-stat"><div class="about-stat-number">20+</div><div class="about-stat-label" data-tr="Başarılı Proje" data-en="Successful Projects">Başarılı Proje</div></div>
-                    <div class="about-stat"><div class="about-stat-number">10+</div><div class="about-stat-label" data-tr="Kurumsal Referans" data-en="Enterprise References">Kurumsal Referans</div></div>
-                    <div class="about-stat"><div class="about-stat-number">%96</div><div class="about-stat-label" data-tr="Müşteri Memnuniyeti" data-en="Client Satisfaction">Müşteri Memnuniyeti</div></div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Tempus Teknoloji Ticaret Ltd. Şti.</span>
+    <a href="mailto:info@tempustech.co">info@tempustech.co</a>
+  </div>
+</footer>
 
-    <section id="contact">
-        <div class="section-header fade-in">
-            <span class="section-tag" data-tr="İletişim" data-en="Contact">İletişim</span>
-            <h2 data-tr="Projelerinizi Konuşalım" data-en="Let's Discuss Your Projects">Projelerinizi Konuşalım</h2>
-            <p class="section-desc" data-tr="Yazılım ihtiyaçlarınız için bizimle iletişime geçin." data-en="Contact us for your software needs.">Yazılım ihtiyaçlarınız için bizimle iletişime geçin.</p>
-        </div>
-        <div class="contact-container">
-            <div class="contact-info fade-in">
-                <h3 data-tr="İletişim Bilgileri" data-en="Contact Information">İletişim Bilgileri</h3>
-                <p data-tr="Projeleriniz veya sorularınız için aşağıdaki kanallardan bize ulaşabilirsiniz." data-en="You can reach us through the channels below for your projects or questions.">Projeleriniz veya sorularınız için aşağıdaki kanallardan bize ulaşabilirsiniz.</p>
-                <a href="mailto:info@tempustech.co" class="contact-item">
-                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-                    <div><div class="contact-label">Email</div><div class="contact-value">info@tempustech.co</div></div>
-                </a>
-                <div class="contact-item">
-                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-                    <div><div class="contact-label" data-tr="Konum" data-en="Location">Konum</div><div class="contact-value">Merkez Mahallesi Hasat Sokak Kamara No:52/1 ŞİŞLİ-İSTANBUL</div></div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-                    <div><div class="contact-label" data-tr="Şirket" data-en="Company">Şirket</div><div class="contact-value">Tempus Teknoloji Ticaret Ltd. Şti.</div></div>
-                </div>
-            </div>
-            <form class="contact-form fade-in" action="https://formspree.io/f/xvzbedob" method="POST">
-                <div class="form-row">
-                    <div class="form-group"><label data-tr="Adınız Soyadınız" data-en="Full Name">Adınız Soyadınız</label><input type="text" name="name" required></div>
-                    <div class="form-group"><label data-tr="Şirket" data-en="Company">Şirket</label><input type="text" name="company"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
-                    <div class="form-group"><label data-tr="Telefon" data-en="Phone">Telefon</label><input type="tel" name="phone"></div>
-                </div>
-                <div class="form-group"><label data-tr="Konu" data-en="Subject">Konu</label>
-                    <select name="subject">
-                        <option value="consulting" data-tr="Yazılım Danışmanlığı" data-en="Software Consulting">Yazılım Danışmanlığı</option>
-                        <option value="development" data-tr="Özel Yazılım Geliştirme" data-en="Custom Software Development">Özel Yazılım Geliştirme</option>
-                        <option value="other" data-tr="Diğer" data-en="Other">Diğer</option>
-                    </select>
-                </div>
-                <div class="form-group"><label data-tr="Mesajınız" data-en="Your Message">Mesajınız</label><textarea name="message" required placeholder="Projeniz hakkında bilgi verin..."></textarea></div>
-                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-tr="Mesaj Gönder" data-en="Send Message">Mesaj Gönder →</button>
-            </form>
-        </div>
-    </section>
+<script>
+  const titles={tr:'Tempus Teknoloji | Yazılım Danışmanlığı ve Uçtan Uca Çözümler',en:'Tempus Teknoloji | Software Consulting and End-to-End Solutions'};
+  function setLanguage(lang){
+    document.documentElement.lang=lang;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+    document.querySelectorAll('[data-tr]').forEach(el=>{
+      const t=el.getAttribute('data-'+lang); if(!t) return;
+      if(el.tagName==='TEXTAREA'||el.tagName==='INPUT') el.placeholder=t; else el.textContent=t;
+    });
+    document.title=titles[lang];
+    try{localStorage.setItem('lang',lang)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+  try{const saved=localStorage.getItem('lang'); if(saved==='en') setLanguage('en');}catch(e){}
 
-    <footer>
-        <div class="footer-main">
-            <div class="footer-brand">
-                <a href="#" class="logo">
-                    <div class="logo-icon">
-                        <img src="tempust.png" alt="Tempus Teknoloji Logo">
-                    </div>
-                    <div class="logo-text">Tempus <span>Teknoloji</span></div>
-                </a>
-                <p data-tr="Yazılım danışmanlığı ve kurumsal çözümler alanında güvenilir teknoloji partneriniz." data-en="Your trusted technology partner in software consulting and enterprise solutions.">Yazılım danışmanlığı ve kurumsal çözümler alanında güvenilir teknoloji partneriniz.</p>
-            </div>
-            <div class="footer-column">
-                <h4 data-tr="Hizmetler" data-en="Services">Hizmetler</h4>
-                <ul>
-                    <li><a href="#services" data-tr="Yazılım Danışmanlığı" data-en="Software Consulting">Yazılım Danışmanlığı</a></li>
-                    <li><a href="#services" data-tr="Özel Yazılım Çözümleri" data-en="Custom Software Solutions">Özel Yazılım Çözümleri</a></li>
-                    <li><a href="#services" data-tr="Sistem Entegrasyonu" data-en="System Integration">Sistem Entegrasyonu</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h4 data-tr="Şirket" data-en="Company">Şirket</h4>
-                <ul>
-                    <li><a href="#about" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
-                    <li><a href="#apps" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</a></li>
-                    <li><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a></li>
-                </ul>
-            </div>
-            <div class="footer-column">
-                <h4 data-tr="İletişim" data-en="Contact">İletişim</h4>
-                <ul>
-                    <li><a href="mailto:info@tempustech.co">info@tempustech.co</a></li>
-                    <li><a href="https://tempustech.co">tempustech.co</a></li>
-                    <li>Merkez Mahallesi Hasat Sokak Kamara No:52/1 ŞİŞLİ-İSTANBUL</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="footer-copyright">© 2025 Tempus Teknoloji Ticaret Ltd. Şti. <span data-tr="Tüm hakları saklıdır." data-en="All rights reserved.">Tüm hakları saklıdır.</span></div>
-        </div>
-    </footer>
-
-    <script>
-        let currentLang='tr';
-        function setLanguage(lang){
-            currentLang=lang;
-            document.querySelectorAll('.lang-btn').forEach(btn=>{btn.classList.remove('active');if(btn.textContent===lang.toUpperCase())btn.classList.add('active')});
-            document.documentElement.lang=lang;
-            document.querySelectorAll('[data-tr],[data-en]').forEach(el=>{const text=el.getAttribute('data-'+lang);if(text){if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=text;else el.textContent=text}});
-            document.title=lang==='tr'?'Tempus Teknoloji | Yazılım Danışmanlığı':'Tempus Teknoloji | Software Consulting';
-        }
-        function toggleMenu(){document.getElementById('navLinks').classList.toggle('active')}
-        document.querySelectorAll('.nav-links a').forEach(link=>{link.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('active')})});
-
-        // Navbar scroll effect
-        let lastScroll=0;
-        window.addEventListener('scroll',()=>{
-            const navbar=document.getElementById('navbar');
-            const currentScroll=window.pageYOffset;
-            if(currentScroll>100){navbar.classList.add('scrolled')}else{navbar.classList.remove('scrolled')}
-            lastScroll=currentScroll;
-        });
-
-        // Intersection Observer with stagger
-        const observer=new IntersectionObserver((entries)=>{
-            entries.forEach((entry,index)=>{
-                if(entry.isIntersecting){
-                    setTimeout(()=>{entry.target.classList.add('visible')},index*100);
-                }
-            })
-        },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
-
-        document.querySelectorAll('.fade-in,.fade-in-up,.scale-in').forEach(el=>{observer.observe(el)});
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-            anchor.addEventListener('click',function(e){
-                e.preventDefault();
-                const target=document.querySelector(this.getAttribute('href'));
-                if(target){
-                    const offsetTop=target.offsetTop-80;
-                    window.scrollTo({top:offsetTop,behavior:'smooth'});
-                }
-            })
-        });
-
-        // Parallax effect disabled to prevent overlap issues
-    </script>
+  const menu=document.querySelector('.menu'), links=document.getElementById('links');
+  menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',open)});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded',false)}));
+</script>
 </body>
 </html>

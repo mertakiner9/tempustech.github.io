@@ -74,6 +74,20 @@
         .service-features li:hover{color:var(--primary)}
         .service-features li::before{content:'✓';display:flex;align-items:center;justify-content:center;width:20px;height:20px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(99,102,241,0.05));color:var(--primary);border-radius:50%;font-size:0.75rem;font-weight:700;flex-shrink:0}
 
+        #apps{background:var(--bg2);max-width:100%}
+        .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1100px;margin:0 auto}
+        .app-card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:2.25rem;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:all 0.4s;position:relative;overflow:hidden}
+        .app-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transition:transform 0.4s;transform-origin:left}
+        .app-card:hover::before{transform:scaleX(1)}
+        .app-card:hover{box-shadow:0 20px 60px rgba(99,102,241,0.15);transform:translateY(-8px);border-color:rgba(99,102,241,0.2)}
+        .app-card:hover .service-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+        .app-card:hover .service-icon svg{stroke:#fff}
+        .app-platform{display:inline-block;align-self:flex-start;font-size:0.78rem;font-weight:600;color:var(--primary);background:rgba(99,102,241,0.08);border-radius:999px;padding:0.25rem 0.75rem;margin-bottom:0.75rem}
+        .app-card h3{font-size:1.35rem;font-weight:700;color:var(--dark);margin-bottom:0.75rem;letter-spacing:-0.01em}
+        .app-card p{color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
+        .app-link{margin-top:auto;font-weight:600;color:var(--primary)}
+        @media(max-width:1024px){.apps-grid{grid-template-columns:1fr;max-width:600px}}
+
         #about{background:linear-gradient(135deg,var(--bg3),#0f1629);max-width:100%;color:#fff;position:relative;overflow:hidden}
         #about::before{content:'';position:absolute;top:-30%;right:-20%;width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,0.15),transparent 70%);border-radius:50%}
         #about::after{content:'';position:absolute;bottom:-40%;left:-20%;width:700px;height:700px;background:radial-gradient(circle,rgba(245,158,11,0.1),transparent 70%);border-radius:50%}
@@ -162,6 +176,7 @@
         </a>
         <div class="nav-links" id="navLinks">
             <a href="#services" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
+            <a href="#apps" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</a>
             <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
             <a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
         </div>
@@ -215,6 +230,37 @@
                     <li data-tr="Veri Tabanı Çözümleri" data-en="Database Solutions">Veri Tabanı Çözümleri</li>
                 </ul>
             </div>
+        </div>
+    </section>
+
+    <section id="apps">
+        <div class="section-header fade-in">
+            <span class="section-tag" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</span>
+            <h2 data-tr="Geliştirdiğimiz Uygulamalar" data-en="Apps We Build">Geliştirdiğimiz Uygulamalar</h2>
+            <p class="section-desc" data-tr="Kurumsal projelerimizin yanında kendi ürünlerimizi de geliştiriyoruz." data-en="Alongside our enterprise projects, we build our own products.">Kurumsal projelerimizin yanında kendi ürünlerimizi de geliştiriyoruz.</p>
+        </div>
+        <div class="apps-grid">
+            <a class="app-card fade-in" href="https://librafy.co/" target="_blank" rel="noopener">
+                <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+                <span class="app-platform">iOS · Android · Web</span>
+                <h3>Librafy</h3>
+                <p data-tr="Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al." data-en="Your personal library, in your pocket. Organize your books, join reading clubs and get AI-powered book recommendations.">Kişisel kütüphanen, cebinde. Kitaplarını düzenle, okuma kulüplerine katıl, yapay zekâ destekli kitap önerileri al.</p>
+                <span class="app-link" data-tr="librafy.co →" data-en="librafy.co →">librafy.co →</span>
+            </a>
+            <a class="app-card fade-in" href="https://games.librafy.co/" target="_blank" rel="noopener">
+                <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+                <span class="app-platform">Web</span>
+                <h3 data-tr="Librafy Oyunlar" data-en="Librafy Games">Librafy Oyunlar</h3>
+                <p data-tr="Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per." data-en="Quick browser games: the water-pouring puzzle Kova, Altı Karar where you rewrite famous lives in six choices, and Per, a daily tile puzzle based on Okey.">Tarayıcıda oynanan kısa oyunlar: su doldurma bulmacası Kova, ünlü hayatları altı seçimde yeniden yazdığın Altı Karar ve Okey taşlarıyla günlük bulmaca Per.</p>
+                <span class="app-link" data-tr="games.librafy.co →" data-en="games.librafy.co →">games.librafy.co →</span>
+            </a>
+            <a class="app-card fade-in" href="/halisaha/">
+                <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/><circle cx="12" cy="12" r="3"/></svg></div>
+                <span class="app-platform">Apple Watch</span>
+                <h3 data-tr="Halısaha Skor" data-en="Halısaha Skor">Halısaha Skor</h3>
+                <p data-tr="Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da." data-en="Keep score of your five-a-side match from your wrist: one-tap goals, a match timer and a goal list with minutes. Coming soon to the App Store.">Halısahada skoru saatinden tut: tek dokunuşla gol, kronometre ve dakikasıyla gol listesi. Yakında App Store'da.</p>
+                <span class="app-link" data-tr="Detaylar →" data-en="Details →">Detaylar →</span>
+            </a>
         </div>
     </section>
 
@@ -313,6 +359,7 @@
                 <h4 data-tr="Şirket" data-en="Company">Şirket</h4>
                 <ul>
                     <li><a href="#about" data-tr="Hakkımızda" data-en="About Us">Hakkımızda</a></li>
+                    <li><a href="#apps" data-tr="Uygulamalar" data-en="Apps">Uygulamalar</a></li>
                     <li><a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a></li>
                 </ul>
             </div>
